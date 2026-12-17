@@ -139,7 +139,7 @@ if (typeof invitation.showModal === 'function') {
       light.style.setProperty('--drift', `${(index % 5 - 2) * 18}px`);
       lights.appendChild(light);
     }
-    openingTimer = window.setTimeout(openLetter, 650);
+    openingTimer = window.setTimeout(openLetter, 1230);
   });
 
   skipButton.addEventListener('click', () => invitation.close());
