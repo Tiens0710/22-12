@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  background: #f4f1e7;
-  color: #253929;
+  background: #c7d0b8;
+  color: #1d3021;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -42,18 +42,17 @@ body { margin: 0; }
   object-fit: contain;
 }
 .slide p {
-  max-width: 48ch;
+  max-width: 52ch;
   margin: 0;
   padding: clamp(1rem, 3vw, 1.65rem) .25rem 0;
-  font: 400 clamp(1.08rem, 2.35vw, 1.55rem)/1.55 Georgia, "Times New Roman", serif;
-  text-wrap: pretty;
+  font: 400 clamp(1.0625rem, 2.2vw, 1.375rem)/1.65 "Segoe UI", Arial, system-ui, sans-serif;
 }
 @media (prefers-reduced-motion: no-preference) {
   .slide.is-entering img {
     animation: photo-reveal 560ms cubic-bezier(.2, .7, .24, 1) both;
   }
-  .slide.is-entering .wish-phrase {
-    animation: wish-reveal 320ms var(--phrase-delay) ease-out both;
+  .slide.is-entering p {
+    animation: wish-reveal 480ms 120ms ease-out both;
   }
   @keyframes photo-reveal {
     from {
@@ -68,7 +67,7 @@ body { margin: 0; }
     }
   }
   @keyframes wish-reveal {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(.375rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
