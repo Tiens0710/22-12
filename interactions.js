@@ -14,7 +14,7 @@ if (typeof viewer.showModal === 'function') {
     const thumbnail = figure.querySelector('img');
     image.src = thumbnail.currentSrc || thumbnail.src;
     image.alt = thumbnail.alt;
-    title.textContent = figure.querySelector('figcaption').textContent;
+    title.textContent = figure.querySelector('.photo-title').textContent;
     count.textContent = `${activeIndex + 1} / ${figures.length}`;
   }
 
@@ -22,8 +22,8 @@ if (typeof viewer.showModal === 'function') {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'open-art';
-    button.textContent = 'Xem tranh';
-    button.setAttribute('aria-label', `Xem tranh: ${figure.querySelector('figcaption').textContent}`);
+    button.textContent = 'Phóng to ảnh';
+    button.setAttribute('aria-label', `Phóng to ảnh: ${figure.querySelector('.photo-title').textContent}`);
     button.addEventListener('click', () => {
       opener = button;
       showArtwork(index);
@@ -44,44 +44,3 @@ if (typeof viewer.showModal === 'function') {
     }
   });
 }
-
-const form = document.querySelector('.recipient-form');
-const salutation = document.querySelector('.salutation');
-const originalSalutation = salutation.textContent;
-const submit = form.querySelector('[type="submit"]');
-const reset = form.querySelector('[type="reset"]');
-const status = form.querySelector('.form-status');
-
-form.closest('details').hidden = false;
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  submit.disabled = true;
-  reset.disabled = true;
-  status.textContent = 'Đang tạo lời đề gửi…';
-  try {
-    const recipient = new FormData(form).get('recipient');
-    const response = await fetch('/api/letter', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ recipient }),
-    });
-    const result = await response.json();
-    if (!response.ok) {
-      status.textContent = result.error || 'Chưa thể tạo lời đề gửi. Bạn thử lại nhé.';
-      return;
-    }
-    salutation.textContent = result.salutation;
-    reset.hidden = false;
-    status.textContent = 'Đã cập nhật lời đề gửi ở đầu thư.';
-  } catch {
-    status.textContent = 'Chưa thể kết nối. Bạn có thể tiếp tục đọc thư hoặc thử lại.';
-  } finally {
-    submit.disabled = false;
-    reset.disabled = false;
-  }
-});
-form.addEventListener('reset', () => {
-  salutation.textContent = originalSalutation;
-  reset.hidden = true;
-  status.textContent = 'Đã dùng lại lời đề gửi chung.';
-});
