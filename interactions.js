@@ -85,3 +85,73 @@ form.addEventListener('reset', () => {
   reset.hidden = true;
   status.textContent = 'Đã dùng lại lời đề gửi chung.';
 });
+
+const invitation = document.querySelector('.invitation');
+if (typeof invitation.showModal === 'function') {
+  const openButton = invitation.querySelector('.invitation-open');
+  const skipButton = invitation.querySelector('.invitation-skip');
+  const letter = document.querySelector('#loi-chuc');
+  const letterLink = document.querySelector('.letter-link');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let openingTimer;
+  let seen = false;
+
+  try { seen = sessionStorage.getItem('invitation-seen') === 'true'; } catch {
+    // The invitation also works when session storage is unavailable.
+  }
+
+  function markSeen() {
+    try { sessionStorage.setItem('invitation-seen', 'true'); } catch {
+      // Session storage only controls the next visit.
+    }
+  }
+
+  function showInvitation() {
+    invitation.classList.remove('is-opening');
+    openButton.disabled = false;
+    invitation.querySelector('.invitation-lights').replaceChildren();
+    invitation.showModal();
+  }
+
+  function openLetter() {
+    invitation.close();
+    letter.classList.remove('letter-unfolded');
+    void letter.offsetWidth;
+    letter.classList.add('letter-unfolded');
+    history.replaceState(null, '', '#loi-chuc');
+    letter.focus({ preventScroll: true });
+    letter.scrollIntoView({ behavior: 'instant' });
+  }
+
+  openButton.addEventListener('click', () => {
+    openButton.disabled = true;
+    if (!motion.matches) {
+      openLetter();
+      return;
+    }
+
+    invitation.classList.add('is-opening');
+    const lights = invitation.querySelector('.invitation-lights');
+    for (let index = 0; index < 18; index += 1) {
+      const light = document.createElement('span');
+      light.style.setProperty('--x', `${(index * 37) % 100}%`);
+      light.style.setProperty('--delay', `${index * 20}ms`);
+      light.style.setProperty('--drift', `${(index % 5 - 2) * 18}px`);
+      lights.appendChild(light);
+    }
+    openingTimer = window.setTimeout(openLetter, 650);
+  });
+
+  skipButton.addEventListener('click', () => invitation.close());
+  invitation.addEventListener('close', () => {
+    clearTimeout(openingTimer);
+    markSeen();
+  });
+  letterLink.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showInvitation();
+  });
+
+  if (!seen && !location.hash) showInvitation();
+}

@@ -219,3 +219,126 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
   .open-art { right: .35rem; bottom: .35rem; padding-inline: .55rem; }
   .gallery-grid figcaption { max-width: 68%; }
 }
+
+.invitation {
+  width: min(calc(100% - 1.5rem), 43rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid #a98b57;
+  background: var(--forest);
+  color: var(--cream);
+}
+.invitation::backdrop { background: #101811eb; }
+.invitation-inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 10vw, 5rem) 1rem 2rem;
+  text-align: center;
+}
+.invitation-inner::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#202d22c9, #202d22 88%), url("tranh-mau-nuoc.webp") center 45% / cover;
+  content: "";
+}
+.invitation-skip {
+  position: absolute;
+  top: .75rem;
+  right: 1rem;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  font: inherit;
+  cursor: pointer;
+}
+.invitation-copy p { margin: .45rem 0 0; }
+.invitation-copy .invitation-date { color: var(--gold); font-weight: 650; }
+.invitation-copy h2 { margin-top: .5rem; font-size: clamp(2rem, 6vw, 3.7rem); }
+.invitation-open {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: .55rem;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: 650 1rem/1.5 system-ui, sans-serif;
+  cursor: pointer;
+}
+.invitation-label { border-bottom: 1px solid var(--gold); padding: .15rem .3rem; }
+.envelope {
+  position: relative;
+  display: block;
+  width: min(62vw, 14rem);
+  aspect-ratio: 1.65;
+  perspective: 650px;
+  background: #bb9b61;
+}
+.envelope > span { position: absolute; inset: 0; }
+.envelope .envelope-paper {
+  inset: 9% 8% 12%;
+  background: var(--cream);
+  border-top: 3px solid #9e7947;
+}
+.envelope-pocket {
+  clip-path: polygon(0 4%, 50% 57%, 100% 4%, 100% 100%, 0 100%);
+  background: #e0c695;
+}
+.envelope-flap {
+  background: #f0dbac;
+  clip-path: polygon(0 0, 100% 0, 50% 61%);
+  transform-origin: top center;
+}
+.envelope .envelope-seal {
+  inset: 41% auto auto 50%;
+  width: 2.05rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #74282b;
+}
+.invitation-lights { position: absolute; inset: 0; pointer-events: none; }
+.invitation-lights span {
+  position: absolute;
+  left: var(--x);
+  top: 20%;
+  width: .25rem;
+  height: .25rem;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation[open] .invitation-inner { animation: rise 500ms ease-out both; }
+  .invitation-open:hover .envelope { transform: translateY(-.25rem); }
+  .envelope, .envelope-paper, .envelope-seal { transition: transform 420ms ease, opacity 220ms ease; }
+  .envelope-flap { transition: transform 380ms ease; }
+  .is-opening .envelope-flap { transform: rotateX(175deg); }
+  .is-opening .envelope-paper { transform: translateY(-44%); transition-delay: 110ms; }
+  .is-opening .envelope-seal { opacity: 0; }
+  .is-opening .invitation-lights span { animation: invitation-light 600ms var(--delay) ease-out both; }
+  .letter-unfolded .letter-copy { animation: none; }
+  .letter-unfolded .letter-layout h2,
+  .letter-unfolded .letter-copy > * { animation: rise 530ms ease-out both; }
+  .letter-unfolded .letter-copy > :nth-child(2) { animation-delay: 110ms; }
+  .letter-unfolded .letter-copy > :nth-child(3) { animation-delay: 220ms; }
+  .letter-unfolded .letter-copy > :nth-child(n+4) { animation-delay: 330ms; }
+  @keyframes invitation-light {
+    0% { opacity: 0; transform: translateY(1rem); }
+    35% { opacity: .9; }
+    100% { opacity: 0; transform: translate(var(--drift), -3rem); }
+  }
+}
