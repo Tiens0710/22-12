@@ -99,6 +99,7 @@ body { margin: 0; }
 @media (max-width: 600px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
+    background-image: linear-gradient(180deg, #d9dfcb 0%, transparent 32% 72%, #b7c5a5 100%);
     padding:
       max(1.5rem, env(safe-area-inset-top))
       max(1rem, env(safe-area-inset-right))
@@ -112,10 +113,13 @@ body { margin: 0; }
   .slide-media {
     border-radius: .65rem;
   }
+  .slide img.slide-poster-portrait {
+    height: min(46svh, 24rem, 122vw);
+    aspect-ratio: auto;
+  }
   .slide p {
     width: 100%;
     max-width: 38ch;
-    min-block-size: calc(4lh + 1rem);
     padding: 1rem .25rem 0;
     text-align: center;
     text-wrap: balance;
