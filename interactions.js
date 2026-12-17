@@ -3,7 +3,7 @@ const slides = [...greetings.querySelectorAll('.slide')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const smallScreen = matchMedia('(max-width: 600px)');
 let current = 0;
-let finishFade = () => {};
+let finishTransition = () => {};
 let waitingForPhoto = false;
 
 function prepareNextPhoto() {
@@ -11,7 +11,13 @@ function prepareNextPhoto() {
   slides[next].querySelector('img').loading = 'eager';
 }
 
-function fadePreviousSlide(slide) {
+function waveEdge(front) {
+  const shape = [0, -3, -5, -4, -1, 3, 5, 4, 1, -2, -3];
+  const edge = shape.map((offset, index) => (front + offset) + '% ' + (index * 10) + '%');
+  return 'polygon(-10% 0, ' + edge.join(', ') + ', -10% 100%)';
+}
+
+function transitionFrom(slide) {
   const media = slide.querySelector('.slide-media');
   if (reducedMotion.matches || typeof media.animate !== 'function') {
     slide.hidden = true;
@@ -20,20 +26,27 @@ function fadePreviousSlide(slide) {
 
   slide.classList.add('is-leaving');
   slide.setAttribute('aria-hidden', 'true');
-  const animation = media.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: smallScreen.matches ? 320 : 420,
-    easing: 'ease-out',
+  const frames = CSS.supports('clip-path', waveEdge(50))
+    ? [
+        { clipPath: waveEdge(106), opacity: 1 },
+        { clipPath: waveEdge(48), opacity: .88, offset: .6 },
+        { clipPath: waveEdge(-6), opacity: 0 }
+      ]
+    : [{ opacity: 1 }, { opacity: 0 }];
+  const animation = media.animate(frames, {
+    duration: smallScreen.matches ? 460 : 550,
+    easing: 'cubic-bezier(.35, .15, .25, 1)',
     fill: 'forwards'
   });
 
-  finishFade = () => {
+  finishTransition = () => {
     slide.hidden = true;
     slide.classList.remove('is-leaving');
     slide.removeAttribute('aria-hidden');
     animation.cancel();
-    finishFade = () => {};
+    finishTransition = () => {};
   };
-  animation.onfinish = finishFade;
+  animation.onfinish = finishTransition;
 }
 
 async function advance() {
@@ -53,13 +66,13 @@ async function advance() {
     }
   }
 
-  finishFade();
+  finishTransition();
   const outgoing = slides[current];
   outgoing.classList.remove('is-entering');
   current = next;
   incoming.hidden = false;
   incoming.classList.add('is-entering');
-  fadePreviousSlide(outgoing);
+  transitionFrom(outgoing);
   prepareNextPhoto();
 }
 
