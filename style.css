@@ -16,7 +16,10 @@ body { margin: 0; }
   width: min(100%, 48rem);
   -webkit-tap-highlight-color: transparent;
 }
-.greetings.is-interactive { cursor: pointer; }
+.greetings.is-interactive {
+  cursor: pointer;
+  touch-action: manipulation;
+}
 .greetings:focus-visible {
   outline: 2px solid #4a694b;
   outline-offset: .4rem;
@@ -43,9 +46,26 @@ body { margin: 0; }
   text-wrap: pretty;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-entering { animation: appear 240ms ease-out both; }
-  @keyframes appear {
-    from { opacity: .3; }
-    to { opacity: 1; }
+  .slide.is-entering img {
+    animation: photo-reveal 560ms cubic-bezier(.2, .7, .24, 1) both;
+  }
+  .slide.is-entering p {
+    animation: wish-reveal 440ms 150ms cubic-bezier(.2, .7, .24, 1) both;
+  }
+  @keyframes photo-reveal {
+    from {
+      opacity: .22;
+      clip-path: inset(0 0 8% 0);
+      transform: translateY(.4rem);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+  }
+  @keyframes wish-reveal {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
