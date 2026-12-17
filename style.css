@@ -22,22 +22,17 @@ body { margin: 0; }
 .school-facebook {
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  min-height: 44px;
-  padding: .5rem .95rem;
-  border: 1px solid #35523c;
-  border-radius: 999px;
-  background: #294631;
-  color: #fffaf0;
-  font: 600 .9rem/1.4 "Segoe UI", Arial, system-ui, sans-serif;
-  text-decoration: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0866ff;
+  color: #fff;
 }
-.school-facebook:hover { background: #35573e; }
+.school-facebook:hover { background: #0754cb; }
 .school-facebook:focus-visible {
-  outline: 2px solid #294631;
+  outline: 2px solid #0754cb;
   outline-offset: 4px;
 }
 .greetings {
@@ -109,7 +104,7 @@ body { margin: 0; }
   .school-facebook::after {
     position: absolute;
     inset: -3px;
-    border: 2px solid #68825e;
+    border: 2px solid #0866ff;
     border-radius: inherit;
     content: "";
     pointer-events: none;
@@ -118,7 +113,7 @@ body { margin: 0; }
   @keyframes facebook-ring {
     0%, 100% { opacity: 0; transform: scale(1); }
     30% { opacity: .8; }
-    75% { opacity: 0; transform: scale(1.08, 1.21); }
+    75% { opacity: 0; transform: scale(1.2); }
   }
   @supports (clip-path: inset(0)) {
     .slide.is-entering p {
