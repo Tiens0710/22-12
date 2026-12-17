@@ -51,9 +51,6 @@ body { margin: 0; }
   .slide.is-entering img {
     animation: photo-reveal 560ms cubic-bezier(.2, .7, .24, 1) both;
   }
-  .slide.is-entering p {
-    animation: wish-reveal 480ms 120ms ease-out both;
-  }
   @keyframes photo-reveal {
     from {
       opacity: .22;
@@ -66,8 +63,13 @@ body { margin: 0; }
       transform: translateY(0);
     }
   }
-  @keyframes wish-reveal {
-    from { opacity: 0; transform: translateY(.375rem); }
-    to { opacity: 1; transform: translateY(0); }
+  @supports (clip-path: inset(0)) {
+    .slide.is-entering p {
+      animation: wish-uncover 620ms 130ms cubic-bezier(.28, .64, .32, 1) both;
+    }
+    @keyframes wish-uncover {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0); }
+    }
   }
 }
