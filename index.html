@@ -3,42 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#27372a">
-  <meta name="description" content="Lời chúc mừng của Trường Trung cấp Miền Tây nhân kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam.">
+  <meta name="theme-color" content="#202d22">
+  <meta name="description" content="Lời chúc của Trường Trung cấp Miền Tây nhân kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam.">
   <title>Kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam</title>
   <link rel="icon" href="logo.jpg">
   <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
 </head>
 <body>
   <header class="masthead">
     <div class="frame masthead-inner">
       <div class="brand">
-        <img src="logo.jpg" width="48" height="48" alt="">
+        <img src="logo.jpg" width="42" height="42" alt="">
         <span>Trường Trung cấp Miền Tây</span>
       </div>
-      <a class="letter-link" href="#loi-chuc">Đọc lời chúc <span aria-hidden="true">↓</span></a>
+      <nav aria-label="Nội dung trang">
+        <a href="#bo-tranh">Bộ tranh</a>
+        <a href="#loi-chuc">Lời chúc</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="tieu-de">
-      <figure class="hero-art">
+      <div class="hero-art">
         <img src="tranh-mau-nuoc.webp" width="1672" height="941" fetchpriority="high"
-          alt="Tranh màu nước hai người lính đứng bên lá cờ Việt Nam, nhìn ra thung lũng phủ sương.">
-      </figure>
+          alt="Hai người lính bên lá cờ Việt Nam nhìn ra thung lũng phủ sương.">
+      </div>
       <div class="frame hero-copy">
-        <p class="date"><time datetime="1944-12-22">22.12.1944</time> <span>–</span> <time datetime="2026-12-22">22.12.2026</time></p>
-        <div class="hero-heading">
-          <h1 id="tieu-de">Kỷ niệm 82 năm</h1>
-          <p>Ngày thành lập Quân đội Nhân dân Việt Nam</p>
-        </div>
+        <p class="date"><time datetime="1944-12-22">22.12.1944</time> <span>—</span> <time datetime="2026-12-22">22.12.2026</time></p>
+        <h1 id="tieu-de">Kỷ niệm <em>82 năm</em></h1>
+        <p class="hero-subtitle">Ngày thành lập Quân đội Nhân dân Việt Nam</p>
+        <a class="letter-link" href="#loi-chuc">Đọc thư chúc mừng <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="gallery frame" id="bo-tranh" aria-labelledby="tieu-de-tranh">
+      <h2 id="tieu-de-tranh">Hình ảnh người lính</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-lead" data-reveal>
+          <img src="tranh-khac.webp" width="1024" height="1536" loading="lazy"
+            alt="Tranh khắc ba người lính đứng dưới cờ đỏ sao vàng giữa núi rừng.">
+          <figcaption>Dưới lá cờ Tổ quốc</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src="nguoi-linh-va-nguoi-dan.webp" loading="lazy"
+            alt="Bộ đội cùng người dân sửa cầu gỗ qua suối.">
+          <figcaption>Chung tay dựng cầu</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src="san-truong.webp" loading="lazy"
+            alt="Những người lính và người dân trong sân trường dưới cờ đỏ sao vàng.">
+          <figcaption>Sân trường ngày chào cờ</figcaption>
+        </figure>
       </div>
     </section>
 
     <article class="letter" id="loi-chuc" aria-labelledby="tieu-de-thu" tabindex="-1">
       <div class="frame letter-layout">
         <h2 id="tieu-de-thu">Thư chúc mừng</h2>
-        <div class="letter-copy">
+        <div class="letter-copy" data-reveal>
           <p class="salutation">Kính gửi Quý Đơn vị và toàn thể cán bộ, chiến sĩ,</p>
           <p>Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam, Trường Trung cấp Miền Tây trân trọng gửi đến Quý Đơn vị lời chúc mừng và lời tri ân sâu sắc.</p>
           <p>Kính chúc toàn thể cán bộ, chiến sĩ dồi dào sức khỏe, vững vàng bản lĩnh và hoàn thành xuất sắc mọi nhiệm vụ. Chúc mối quan hệ hợp tác giữa hai đơn vị ngày càng gắn bó và bền chặt.</p>
