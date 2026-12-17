@@ -88,19 +88,45 @@ h2 {
   color: var(--cream);
   font-size: .9rem;
 }
-.letter { background: var(--paper); }
+.letter { background: #efe8da; }
 .letter-layout {
-  padding-block: clamp(1.5rem, 4.5vw, 3.75rem);
+  max-width: 61rem;
+  padding-block: clamp(1rem, 3.6vw, 3.2rem);
 }
 .letter-copy {
-  max-width: 64ch;
-  margin-inline: auto;
-  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  --letter-accent: #732c30;
+  padding: clamp(1.2rem, 4.4vw, 3.65rem);
+  border: 1px solid #bca37a;
+  background: #faf4e5 url("nen-thu.webp") center / cover no-repeat;
+  color: #302921;
+  font: clamp(1.02rem, 1.7vw, 1.2rem)/1.7 system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
-.letter-copy p { margin: 0 0 1.15em; }
-.salutation { font-weight: 700; }
-.signature { display: grid; gap: .2rem; margin-top: 1.6rem; color: var(--forest); }
-.signature em { font-family: var(--serif); }
+.letter-copy p { margin: 0 0 1.12em; }
+.letter-copy .salutation {
+  margin-bottom: 1.15em;
+  color: var(--letter-accent);
+  font-weight: 700;
+  font-size: 1.12em;
+  line-height: 1.4;
+}
+.signature {
+  display: grid;
+  justify-items: start;
+  gap: .15rem;
+  margin-top: 1.6rem;
+  color: var(--letter-accent);
+}
+.signature::before {
+  width: 2.5rem;
+  margin-bottom: .45rem;
+  border-top: 1px solid #a68851;
+  content: "";
+}
+.signature strong {
+  font: 700 .92rem/1.4 system-ui, sans-serif;
+  letter-spacing: .015em;
+}
 .letter:focus-visible { outline: 2px solid var(--forest); outline-offset: -4px; }
 
 @media (max-width: 700px) {
@@ -147,8 +173,9 @@ h2 {
 .viewer-bar h2 { font: 400 clamp(1.15rem, 3vw, 1.65rem)/1.2 var(--serif); }
 .viewer-image { display: block; width: 100%; height: min(64dvh, 38rem); object-fit: contain; margin-block: .65rem; }
 .viewer-nav { font-size: .85rem; }
-.personalize { margin-top: 1.6rem; }
-.personalize summary { color: var(--forest); cursor: pointer; width: fit-content; }
+.personalize { margin-top: 1.5rem; font: .88rem/1.5 system-ui, sans-serif; }
+.personalize summary { color: var(--letter-accent); cursor: pointer; width: fit-content; text-underline-offset: .2em; }
+.personalize summary:hover { text-decoration: underline; }
 .recipient-form { display: grid; gap: .55rem; margin-top: .8rem; }
 .recipient-form input { width: 100%; padding: .65rem; font: inherit; color: var(--ink); background: var(--cream); }
 .action-row { justify-content: flex-start; flex-wrap: wrap; }
