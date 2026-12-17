@@ -11,29 +11,28 @@ function prepareNextPhoto() {
   slides[next].querySelector('img').loading = 'eager';
 }
 
-function waveEdge(front) {
-  const shape = [0, -3, -5, -4, -1, 3, 5, 4, 1, -2, -3];
-  const edge = shape.map((offset, index) => (front + offset) + '% ' + (index * 10) + '%');
-  return 'polygon(-10% 0, ' + edge.join(', ') + ', -10% 100%)';
-}
-
-function transitionFrom(slide) {
+function transitionFrom(slide, incoming) {
   const media = slide.querySelector('.slide-media');
   if (reducedMotion.matches || typeof media.animate !== 'function') {
     slide.hidden = true;
     return;
   }
 
+  const stopWave = playPhotoWave(
+    media.querySelector('img'),
+    incoming.querySelector('img'),
+    incoming.querySelector('.slide-media'),
+    smallScreen.matches
+  );
+  if (stopWave) {
+    slide.hidden = true;
+    finishTransition = stopWave;
+    return;
+  }
+
   slide.classList.add('is-leaving');
   slide.setAttribute('aria-hidden', 'true');
-  const frames = CSS.supports('clip-path', waveEdge(50))
-    ? [
-        { clipPath: waveEdge(106), opacity: 1 },
-        { clipPath: waveEdge(48), opacity: .88, offset: .6 },
-        { clipPath: waveEdge(-6), opacity: 0 }
-      ]
-    : [{ opacity: 1 }, { opacity: 0 }];
-  const animation = media.animate(frames, {
+  const animation = media.animate([{ opacity: 1 }, { opacity: 0 }], {
     duration: smallScreen.matches ? 460 : 550,
     easing: 'cubic-bezier(.35, .15, .25, 1)',
     fill: 'forwards'
@@ -72,7 +71,7 @@ async function advance() {
   current = next;
   incoming.hidden = false;
   incoming.classList.add('is-entering');
-  transitionFrom(outgoing);
+  transitionFrom(outgoing, incoming);
   prepareNextPhoto();
 }
 
