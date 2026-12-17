@@ -6,6 +6,11 @@ let current = 0;
 let finishTransition = () => {};
 let waitingForPhoto = false;
 
+window.addEventListener('resize', () => finishTransition());
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) finishTransition();
+});
+
 function prepareNextPhoto() {
   const next = (current + 1) % slides.length;
   slides[next].querySelector('img').loading = 'eager';
