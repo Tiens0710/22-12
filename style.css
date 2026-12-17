@@ -23,6 +23,21 @@ body {
   background: var(--forest);
   color: var(--cream);
 }
+.page-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 3px;
+  pointer-events: none;
+}
+.page-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #e5c276;
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left center;
+}
 .masthead-inner, .brand, nav {
   display: flex;
   align-items: center;
@@ -70,6 +85,7 @@ h2 {
   min-height: clamp(14rem, 23vw, 21rem);
   overflow: hidden;
   background: var(--paper);
+  isolation: isolate;
 }
 .gallery-grid .gallery-lead { grid-row: span 2; }
 .gallery-grid img {
@@ -78,8 +94,12 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.015);
+  transition: transform 900ms cubic-bezier(.2, .75, .25, 1);
 }
 .gallery-lead img { object-position: center 46%; }
+.gallery-grid figure:hover img,
+.gallery-grid figure:focus-within img { transform: scale(1.055); }
 .gallery-grid figcaption {
   position: absolute;
   inset: auto auto 0 0;
@@ -87,6 +107,11 @@ h2 {
   background: var(--forest);
   color: var(--cream);
   font-size: .9rem;
+  transition: transform 260ms ease;
+}
+.gallery-grid figure:hover figcaption,
+.gallery-grid figure:focus-within figcaption {
+  transform: translateY(-3px);
 }
 .letter { background: #efe8da; }
 .letter-layout {
@@ -102,6 +127,7 @@ h2 {
   font: clamp(1.02rem, 1.7vw, 1.2rem)/1.7 system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
+.letter-copy::selection { background: #e8d2a6; color: var(--ink); }
 .letter-copy p { margin: 0 0 1.12em; }
 .letter-copy .salutation {
   margin-bottom: 1.15em;
@@ -129,6 +155,44 @@ h2 {
 }
 .letter:focus-visible { outline: 2px solid var(--forest); outline-offset: -4px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .letter-copy { animation: paper-settle 720ms cubic-bezier(.2, .75, .25, 1) both; }
+  .signature::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: line-draw 520ms cubic-bezier(.2, .75, .25, 1) 280ms both;
+  }
+  @keyframes paper-settle {
+    from { transform: translateY(12px); }
+    to { transform: translateY(0); }
+  }
+  @keyframes line-draw { to { transform: scaleX(1); } }
+  .has-motion .gallery-grid figure {
+    opacity: .25;
+    transform: translateY(22px) scale(.99);
+    transition: opacity 760ms ease, transform 760ms cubic-bezier(.2, .75, .25, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .has-motion .gallery-grid figure.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .art-viewer[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .art-viewer {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+    transition: opacity 240ms ease, transform 300ms cubic-bezier(.2, .75, .25, 1), display 300ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  @starting-style {
+    .art-viewer[open] { opacity: 0; transform: translateY(12px) scale(.985); }
+  }
+  .art-viewer::backdrop { transition: background-color 240ms ease; }
+}
+
 @media (max-width: 700px) {
   .masthead-inner { font-size: .85rem; gap: .5rem; }
   .brand { gap: .45rem; line-height: 1.25; }
@@ -153,7 +217,13 @@ h2 {
   color: var(--cream);
   font: inherit;
   cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 140ms ease, border-color 180ms ease;
 }
+.open-art:hover, .art-viewer button:hover, .recipient-form button:hover {
+  border-color: #f4dda8;
+  background: #314535;
+}
+.open-art:active, .art-viewer button:active, .recipient-form button:active { transform: scale(.98); }
 .open-art { position: absolute; right: .6rem; bottom: .6rem; font-size: .875rem; }
 .art-viewer {
   width: min(94vw, 60rem);
@@ -185,4 +255,14 @@ button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px 
 @media (max-width: 420px) {
   .open-art { right: .35rem; bottom: .35rem; padding-inline: .55rem; }
   .gallery-grid figcaption { max-width: 68%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .has-motion .gallery-grid figure { opacity: 1; transform: none; }
 }
