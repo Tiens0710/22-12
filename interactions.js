@@ -8,7 +8,8 @@ const coverButton = document.querySelector('[data-open-experience]');
 const envelopeButton = document.querySelector('[data-open-letter]');
 const closeLetterButton = document.querySelector('[data-close-letter]');
 const replayButton = document.querySelector('[data-replay-cover]');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const salutation = document.querySelector('#letter-salutation');
+const motionPreferenceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let sequenceTimer;
 let letterTimer;
 
@@ -29,45 +30,14 @@ function startGreeting() {
   if (coverButton.disabled) return;
   coverButton.disabled = true;
 
-  if (reducedMotion) {
+  if (motionPreferenceQuery.matches) {
     showEnvelope();
     return;
   }
 
-  coverStage.classList.add('is-leaving');
+  coverStage.inert = true;
   transitionStage.hidden = false;
-  sequenceTimer = window.setTimeout(showEnvelope, 1450);
-}
-
-function animateSalutation() {
-  const salutation = document.querySelector('#letter-salutation');
-  const paragraphs = [...document.querySelectorAll('[data-letter-paragraph]')];
-  if (!salutation) return;
-
-  const originalText = salutation.textContent.trim();
-  paragraphs.forEach((paragraph, index) => {
-    paragraph.style.setProperty('--paragraph-delay', (680 + index * 220) + 'ms');
-  });
-
-  if (reducedMotion) {
-    salutation.textContent = originalText;
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-  const characters = Array.from(originalText.normalize('NFC'));
-  characters.forEach((character, index) => {
-    if (character === ' ') {
-      fragment.appendChild(document.createTextNode(' '));
-      return;
-    }
-    const span = document.createElement('span');
-    span.className = 'letter-character';
-    span.textContent = character;
-    span.style.setProperty('--character-delay', (index * 18) + 'ms');
-    fragment.appendChild(span);
-  });
-  salutation.replaceChildren(fragment);
+  sequenceTimer = window.setTimeout(showEnvelope, 980);
 }
 
 function openLetter() {
@@ -81,11 +51,10 @@ function openLetter() {
     letterStage.hidden = false;
     gallery.hidden = false;
     pageFooter.hidden = false;
-    animateSalutation();
     document.dispatchEvent(new CustomEvent('gallery:shown'));
-    letterStage.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    focusWithoutScroll(document.querySelector('#letter-salutation'));
-  }, reducedMotion ? 0 : 850);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    focusWithoutScroll(salutation);
+  }, motionPreferenceQuery.matches ? 0 : 720);
 }
 
 function closeLetter() {
@@ -97,7 +66,7 @@ function closeLetter() {
   envelopeStage.classList.remove('is-opening');
   envelopeButton.disabled = false;
   envelopeButton.setAttribute('aria-expanded', 'false');
-  envelopeStage.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
   focusWithoutScroll(envelopeButton);
 }
 
@@ -110,12 +79,12 @@ function replayCover() {
   transitionStage.hidden = true;
   envelopeStage.hidden = true;
   envelopeStage.classList.remove('is-opening', 'is-entering');
-  coverStage.classList.remove('is-leaving');
+  coverStage.inert = false;
   coverStage.hidden = false;
   coverButton.disabled = false;
   envelopeButton.disabled = false;
   envelopeButton.setAttribute('aria-expanded', 'false');
-  window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
   focusWithoutScroll(coverButton);
 }
 
@@ -131,6 +100,7 @@ if (viewer && typeof viewer.showModal === 'function') {
   const image = viewer.querySelector('.viewer-image');
   const title = viewer.querySelector('#art-title');
   const count = viewer.querySelector('.viewer-count');
+  const credit = viewer.querySelector('.viewer-credit');
   let activeIndex = 0;
   let opener;
 
@@ -141,6 +111,9 @@ if (viewer && typeof viewer.showModal === 'function') {
     image.src = thumbnail.currentSrc || thumbnail.src;
     image.alt = thumbnail.alt;
     title.textContent = figure.querySelector('.photo-title').textContent;
+    const source = figure.querySelector('.photo-credit');
+    credit.href = source.href;
+    credit.textContent = source.textContent;
     count.textContent = (activeIndex + 1) + ' / ' + figures.length;
   }
 

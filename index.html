@@ -14,19 +14,24 @@
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
   <script src="interactions.js" defer></script>
+  <noscript>
+    <style>
+      #cover-stage, [data-close-letter], [data-replay-cover] { display: none; }
+      #letter-stage[hidden], #bo-tranh[hidden] { display: block !important; }
+    </style>
+  </noscript>
 </head>
 <body>
   <div class="page-progress" aria-hidden="true"><span></span></div>
 
   <main id="main-content">
     <section class="cover-stage" id="cover-stage" aria-labelledby="cover-title">
-      <div class="cover-brand" aria-label="Biểu trưng Trường Trung cấp Miền Tây">
+      <div class="cover-brand">
         <img src="logo.jpg" width="58" height="58" alt="Biểu trưng Trường Trung cấp Miền Tây">
       </div>
 
       <div class="cover-content">
-        <p class="cover-anniversary">82 năm · 1944—2026</p>
-        <h1 id="cover-title">Trân trọng kính mừng <span>22/12</span></h1>
+        <h1 id="cover-title">Kính mừng ngày 22/12</h1>
         <p class="cover-subtitle">Ngày thành lập Quân đội Nhân dân Việt Nam</p>
         <p class="cover-date">22/12/1944 — 22/12/2026</p>
 
@@ -35,17 +40,9 @@
           <span class="gift-cover__shade" aria-hidden="true"></span>
           <span class="gift-cover__frame" aria-hidden="true"></span>
           <span class="gift-cover__content">
-            <span class="gift-cover__label">Trân trọng tri ân</span>
-            <span class="gift-cover__title">Những người lính<br>Quân đội Nhân dân Việt Nam</span>
-            <span class="gift-cover__date">22 · 12 · 2026</span>
-            <span class="gift-cover__action">Chạm để mở lời chúc</span>
-          </span>
-          <span class="cover-dust" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span class="gift-cover__action">Mở lời chúc <span aria-hidden="true">→</span></span>
           </span>
         </button>
-
-        <p class="cover-note">Trường Trung cấp Miền Tây kính gửi lời chúc mừng và tri ân.</p>
       </div>
     </section>
 
@@ -66,7 +63,6 @@
       <div class="envelope-content">
         <p class="envelope-date">Ngày 22 tháng 12 năm 2026</p>
         <h2 id="envelope-title">Thư chúc mừng</h2>
-        <p class="envelope-invitation">Kính mời mở thư</p>
 
         <button class="envelope-button" type="button" data-open-letter aria-expanded="false" aria-controls="letter-stage" aria-label="Mở phong bì để đọc lời chúc">
           <span class="envelope-paper" aria-hidden="true"></span>
@@ -169,6 +165,7 @@
       <button type="button" data-close autofocus>Đóng</button>
     </div>
     <img class="viewer-image" alt="">
+    <a class="viewer-credit" target="_blank" rel="noopener noreferrer"></a>
     <div class="viewer-nav">
       <button type="button" data-step="-1">← Ảnh trước</button>
       <span class="viewer-count" aria-live="polite"></span>
