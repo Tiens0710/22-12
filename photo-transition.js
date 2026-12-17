@@ -4,19 +4,31 @@ const waveFragment = `
   uniform sampler2D previousImage;
   uniform sampler2D nextImage;
   uniform float progress;
+  uniform float elapsed;
 
   void main() {
-    float phase = uv.y * 9.0 - progress * 5.0;
+    vec2 flow = vec2(
+      sin(uv.y * 13.0 + uv.x * 8.0) * 0.62 + sin(uv.y * 27.0 - uv.x * 13.0) * 0.38,
+      cos(uv.y * 9.0 - uv.x * 12.0) * 0.66 + sin(uv.y * 22.0 + uv.x * 19.0) * 0.34
+    );
+    float zone = 0.30;
     float strength = sin(progress * 3.14159);
-    float edge = mix(1.24, -0.24, progress);
-    float distance = uv.x - edge + sin(phase) * 0.042 * strength;
-    float transition = smoothstep(-0.18, 0.18, distance);
-    float envelope = (1.0 - smoothstep(0.0, 0.2, abs(distance))) * strength;
-    vec2 shift = vec2(cos(phase + distance * 34.0) * 0.016, sin(phase) * 0.006) * envelope;
+    float edge = mix(1.34, -0.34, progress);
+    float gap = uv.x - edge + flow.x * 0.038 * strength;
+    float blend = smoothstep(-zone, zone, gap);
+    float envelope = exp(-3.0 * gap * gap / (zone * zone)) * strength;
+
+    float swell = sin(gap * 16.0 - elapsed * 4.0) * 0.48
+      + sin(gap * 10.0 - elapsed * 2.8 + 1.5) * 0.32
+      + sin(gap * 22.0 - elapsed * 5.5 + uv.y * 3.0) * 0.20;
+    vec2 shift = vec2(
+      flow.x * 0.045 + swell * 0.032,
+      flow.y * 0.022 + sin(gap * 12.0 - elapsed * 3.5 + uv.y * 4.0) * 0.012
+    ) * envelope;
 
     vec4 from = texture2D(previousImage, uv + shift);
     vec4 to = texture2D(nextImage, uv - shift * 0.7);
-    gl_FragColor = mix(from, to, transition);
+    gl_FragColor = mix(from, to, blend);
   }
 `;
 
@@ -67,7 +79,11 @@ function initializePhotoWave() {
     return texture;
   });
 
-  return { canvas, gl, textures, progress: gl.getUniformLocation(program, 'progress') };
+  return {
+    canvas, gl, textures,
+    progress: gl.getUniformLocation(program, 'progress'),
+    elapsed: gl.getUniformLocation(program, 'elapsed')
+  };
 }
 
 let photoWave;
@@ -77,7 +93,7 @@ function playPhotoWave(previous, next, media, compact) {
   if (photoWave === undefined) photoWave = initializePhotoWave();
   if (!photoWave || photoWave.gl.isContextLost()) return null;
 
-  const { canvas, gl, textures, progress } = photoWave;
+  const { canvas, gl, textures, progress, elapsed } = photoWave;
   canvas.width = Math.min(compact ? 600 : 960, Math.round(media.clientWidth * devicePixelRatio));
   canvas.height = Math.max(1, Math.round(canvas.width * media.clientHeight / media.clientWidth));
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -102,7 +118,7 @@ function playPhotoWave(previous, next, media, compact) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, frameImage);
   });
 
-  const duration = compact ? 530 : 650;
+  const duration = compact ? 1050 : 1400;
   const start = performance.now();
   let frame;
 
@@ -117,12 +133,14 @@ function playPhotoWave(previous, next, media, compact) {
       stop();
       return;
     }
-    gl.uniform1f(progress, time * time * (3 - 2 * time));
+    const eased = time < 0.5 ? 2 * time * time : 1 - (-2 * time + 2) ** 2 / 2;
+    gl.uniform1f(progress, eased);
+    gl.uniform1f(elapsed, time * duration / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     frame = requestAnimationFrame(draw);
   }
 
   media.append(canvas);
   draw(start);
-  return stop;
+  return { stop, duration };
 }

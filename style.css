@@ -81,7 +81,7 @@ body { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (clip-path: inset(0)) {
     .slide.is-entering p {
-      animation: wish-uncover 620ms 130ms cubic-bezier(.28, .64, .32, 1) both;
+      animation: wish-uncover 620ms var(--wish-delay, 130ms) cubic-bezier(.28, .64, .32, 1) both;
     }
     @keyframes wish-uncover {
       from { clip-path: inset(0 0 100% 0); }

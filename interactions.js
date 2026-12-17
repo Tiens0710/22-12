@@ -18,15 +18,16 @@ function transitionFrom(slide, incoming) {
     return;
   }
 
-  const stopWave = playPhotoWave(
+  const wave = playPhotoWave(
     media.querySelector('img'),
     incoming.querySelector('img'),
     incoming.querySelector('.slide-media'),
     smallScreen.matches
   );
-  if (stopWave) {
+  if (wave) {
+    incoming.style.setProperty('--wish-delay', wave.duration + 'ms');
     slide.hidden = true;
-    finishTransition = stopWave;
+    finishTransition = wave.stop;
     return;
   }
 
@@ -68,6 +69,7 @@ async function advance() {
   finishTransition();
   const outgoing = slides[current];
   outgoing.classList.remove('is-entering');
+  outgoing.style.removeProperty('--wish-delay');
   current = next;
   incoming.hidden = false;
   incoming.classList.add('is-entering');
