@@ -9,6 +9,7 @@
   <link rel="icon" href="logo.jpg">
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
+  <script src="interactions.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -66,6 +67,18 @@
           <p class="salutation">Kính gửi Quý Đơn vị và toàn thể cán bộ, chiến sĩ,</p>
           <p>Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam, Trường Trung cấp Miền Tây trân trọng gửi đến Quý Đơn vị lời chúc mừng và lời tri ân sâu sắc.</p>
           <p>Kính chúc toàn thể cán bộ, chiến sĩ dồi dào sức khỏe, vững vàng bản lĩnh và hoàn thành xuất sắc mọi nhiệm vụ. Chúc mối quan hệ hợp tác giữa hai đơn vị ngày càng gắn bó và bền chặt.</p>
+          <details class="personalize" hidden>
+            <summary>Ghi tên đơn vị nhận</summary>
+            <form class="recipient-form">
+              <label for="recipient">Tên đơn vị</label>
+              <input id="recipient" name="recipient" type="text" maxlength="100" required placeholder="Ví dụ: Ban Chỉ huy Quân sự">
+              <div class="action-row">
+                <button type="submit">Cá nhân hóa thư</button>
+                <button type="reset" hidden>Dùng lời đề gửi chung</button>
+              </div>
+              <p class="form-status" role="status"></p>
+            </form>
+          </details>
           <footer class="signature">
             <em>Trân trọng,</em>
             <strong>Trường Trung cấp Miền Tây</strong>
@@ -74,5 +87,17 @@
       </div>
     </article>
   </main>
+  <dialog class="art-viewer" aria-labelledby="art-title">
+    <div class="viewer-bar">
+      <h2 id="art-title" aria-live="polite"></h2>
+      <button type="button" data-close autofocus>Đóng</button>
+    </div>
+    <img class="viewer-image" alt="">
+    <div class="viewer-nav">
+      <button type="button" data-step="-1">← Tranh trước</button>
+      <span class="viewer-count" aria-live="polite"></span>
+      <button type="button" data-step="1">Tranh sau →</button>
+    </div>
+  </dialog>
 </body>
 </html>
