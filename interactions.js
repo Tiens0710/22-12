@@ -7,12 +7,23 @@ function prepareNextPhoto() {
   slides[next].querySelector('img').loading = 'eager';
 }
 
-function advance() {
-  slides[current].classList.remove('is-entering');
-  slides[current].hidden = true;
+function advance(event) {
+  const outgoing = slides[current];
+  const bounds = outgoing.querySelector('.slide-media').getBoundingClientRect();
+  const tappedPhoto = event?.type === 'click' && event.detail > 0 &&
+    event.clientX >= bounds.left && event.clientX <= bounds.right &&
+    event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+  const x = tappedPhoto ? (event.clientX - bounds.left) / bounds.width * 100 : 50;
+  const y = tappedPhoto ? (event.clientY - bounds.top) / bounds.height * 100 : 50;
+
+  outgoing.classList.remove('is-entering', 'is-rippling');
+  outgoing.hidden = true;
   current = (current + 1) % slides.length;
-  slides[current].hidden = false;
-  slides[current].classList.add('is-entering');
+  const incoming = slides[current];
+  incoming.style.setProperty('--ripple-x', x + '%');
+  incoming.style.setProperty('--ripple-y', y + '%');
+  incoming.hidden = false;
+  incoming.classList.add('is-entering', 'is-rippling');
   prepareNextPhoto();
 }
 
