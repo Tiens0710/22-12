@@ -21,17 +21,24 @@ if (motionPreference.matches) {
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('has-motion');
     const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
-      }
+      });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-    document.querySelectorAll('[data-reveal]').forEach((element, index) => {
-      element.style.setProperty('--reveal-delay', `${index * 90}ms`);
-      observer.observe(element);
-    });
+    const observeGallery = () => {
+      const gallery = document.querySelector('#bo-tranh');
+      if (!gallery || gallery.hidden) return;
+      document.querySelectorAll('[data-reveal]:not(.is-observed)').forEach((element, index) => {
+        element.classList.add('is-observed');
+        element.style.setProperty('--reveal-delay', (index * 90) + 'ms');
+        observer.observe(element);
+      });
+    };
+    observeGallery();
+    document.addEventListener('gallery:shown', observeGallery);
   }
 }

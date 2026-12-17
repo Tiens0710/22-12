@@ -3,90 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202d22">
+  <meta name="theme-color" content="#f5eedf">
   <meta name="description" content="Lời chúc của Trường Trung cấp Miền Tây nhân kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam.">
-  <title>Kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam</title>
+  <meta property="og:title" content="Trân trọng kính mừng ngày 22/12">
+  <meta property="og:description" content="Lời chúc mừng và tri ân từ Trường Trung cấp Miền Tây.">
+  <meta property="og:image" content="https://trang-chuc-mung-22-12.vercel.app/truong-sa-parade.jpg">
+  <title>Trân trọng kính mừng ngày 22/12</title>
   <link rel="icon" href="logo.jpg">
+  <link rel="preload" as="image" href="truong-sa-parade.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
   <script src="interactions.js" defer></script>
 </head>
 <body>
   <div class="page-progress" aria-hidden="true"><span></span></div>
-  <header class="masthead">
-    <div class="frame masthead-inner">
-      <div class="brand">
-        <img src="logo.jpg" width="42" height="42" alt="">
-        <span>Trường Trung cấp Miền Tây</span>
-      </div>
-      <nav aria-label="Nội dung trang">
-        <a href="#bo-tranh">Hình ảnh</a>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <article class="letter" id="loi-chuc" aria-label="Thư chúc mừng 22/12" tabindex="-1">
-      <div class="frame letter-layout">
+  <main id="main-content">
+    <section class="cover-stage" id="cover-stage" aria-labelledby="cover-title">
+      <div class="cover-brand" aria-label="Biểu trưng Trường Trung cấp Miền Tây">
+        <img src="logo.jpg" width="58" height="58" alt="Biểu trưng Trường Trung cấp Miền Tây">
+      </div>
+
+      <div class="cover-content">
+        <p class="cover-anniversary">82 năm · 1944—2026</p>
+        <h1 id="cover-title">Trân trọng kính mừng <span>22/12</span></h1>
+        <p class="cover-subtitle">Ngày thành lập Quân đội Nhân dân Việt Nam</p>
+        <p class="cover-date">22/12/1944 — 22/12/2026</p>
+
+        <button class="gift-cover" type="button" data-open-experience aria-label="Chạm vào ảnh để mở lời chúc">
+          <img src="truong-sa-parade.jpg" width="1280" height="853" alt="" fetchpriority="high">
+          <span class="gift-cover__shade" aria-hidden="true"></span>
+          <span class="gift-cover__frame" aria-hidden="true"></span>
+          <span class="gift-cover__content">
+            <span class="gift-cover__label">Trân trọng tri ân</span>
+            <span class="gift-cover__title">Những người lính<br>Quân đội Nhân dân Việt Nam</span>
+            <span class="gift-cover__date">22 · 12 · 2026</span>
+            <span class="gift-cover__action">Chạm để mở lời chúc</span>
+          </span>
+          <span class="cover-dust" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <p class="cover-note">Trường Trung cấp Miền Tây kính gửi lời chúc mừng và tri ân.</p>
+      </div>
+    </section>
+
+    <section class="transition-stage" id="transition-stage" aria-live="polite" hidden>
+      <svg class="transition-star" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="star-ring" cx="60" cy="60" r="48"></circle>
+        <path class="star-shape" d="m60 15 11.2 28.8 31 1.5-24.1 19.5 8.2 30-26.3-16.8-26.3 16.8 8.2-30-24.1-19.5 31-1.5z"></path>
+      </svg>
+      <p class="transition-date">1944 — 2026</p>
+      <h2>Trân trọng tri ân</h2>
+    </section>
+
+    <section class="envelope-stage" id="envelope-stage" aria-labelledby="envelope-title" tabindex="-1" hidden>
+      <div class="envelope-brand" aria-hidden="true">
+        <img src="logo.jpg" width="48" height="48" alt="">
+      </div>
+
+      <div class="envelope-content">
+        <p class="envelope-date">Ngày 22 tháng 12 năm 2026</p>
+        <h2 id="envelope-title">Thư chúc mừng</h2>
+        <p class="envelope-invitation">Kính mời mở thư</p>
+
+        <button class="envelope-button" type="button" data-open-letter aria-expanded="false" aria-controls="letter-stage" aria-label="Mở phong bì để đọc lời chúc">
+          <span class="envelope-paper" aria-hidden="true"></span>
+          <span class="envelope-back" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-pocket" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="m24 3 5.4 13.7 14.8.7-11.5 9.3 3.9 14.3L24 33l-12.6 8 3.9-14.3L3.8 17.4l14.8-.7z"></path></svg>
+          </span>
+        </button>
+
+        <p class="envelope-hint">Chạm vào phong bì để đọc lời chúc</p>
+      </div>
+    </section>
+
+    <section class="letter-stage" id="letter-stage" aria-labelledby="letter-salutation" tabindex="-1" hidden>
+      <article class="letter-paper" id="letter-paper">
+        <button class="letter-close" type="button" data-close-letter>Gấp thư lại</button>
+        <header class="letter-header">
+          <img src="logo.jpg" width="58" height="58" alt="Biểu trưng Trường Trung cấp Miền Tây">
+          <p>82 năm · 22/12/1944 — 22/12/2026</p>
+        </header>
+
         <div class="letter-copy">
-          <p class="salutation">Kính gửi Quý Đơn vị cùng toàn thể cán bộ, chiến sĩ,</p>
-          <p>Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026), Trường Trung cấp Miền Tây trân trọng gửi đến Quý Đơn vị cùng toàn thể cán bộ, chiến sĩ lời chúc mừng và lời tri ân sâu sắc.</p>
-          <p>Kính chúc các đồng chí dồi dào sức khỏe, vững vàng bản lĩnh, tiếp tục phát huy truyền thống vẻ vang của Quân đội Nhân dân Việt Nam và hoàn thành xuất sắc mọi nhiệm vụ được giao.</p>
-          <p>Kính chúc mối quan hệ giữa Quý Đơn vị và Nhà trường ngày càng gắn bó, cùng vun đắp tình đoàn kết và hợp tác bền vững.</p>
+          <h2 class="salutation" id="letter-salutation" tabindex="-1">Kính gửi Quý Đơn vị cùng toàn thể cán bộ, chiến sĩ,</h2>
+          <p data-letter-paragraph>Nhân dịp kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam (22/12/1944 – 22/12/2026), Trường Trung cấp Miền Tây trân trọng gửi đến Quý Đơn vị cùng toàn thể cán bộ, chiến sĩ lời chúc mừng và lời tri ân sâu sắc.</p>
+          <p data-letter-paragraph>Kính chúc các đồng chí dồi dào sức khỏe, vững vàng bản lĩnh, tiếp tục phát huy truyền thống vẻ vang của Quân đội Nhân dân Việt Nam và hoàn thành xuất sắc mọi nhiệm vụ được giao.</p>
+          <p data-letter-paragraph>Kính chúc mối quan hệ giữa Quý Đơn vị và Nhà trường ngày càng gắn bó, cùng vun đắp tình đoàn kết và hợp tác bền vững.</p>
+
           <footer class="signature">
             <em>Trân trọng,</em>
             <strong>Trường Trung cấp Miền Tây</strong>
           </footer>
         </div>
-      </div>
-    </article>
 
-    <section class="gallery frame" id="bo-tranh" aria-labelledby="tieu-de-tranh">
+        <div class="letter-actions">
+          <a href="#bo-tranh">Xem hình ảnh người lính <span aria-hidden="true">↓</span></a>
+          <button class="replay-button" type="button" data-replay-cover>Xem lại bìa</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="gallery frame" id="bo-tranh" aria-labelledby="tieu-de-tranh" hidden>
       <h2 id="tieu-de-tranh">Hình ảnh người lính</h2>
       <div class="gallery-grid">
         <figure data-reveal>
-          <img src="truong-sa-parade.jpg" width="1280" height="853" loading="lazy" decoding="async"
-            alt="Các chiến sĩ Quân đội Nhân dân Việt Nam duyệt binh trên đảo Trường Sa dưới quốc kỳ.">
+          <img src="truong-sa-parade.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Các chiến sĩ Quân đội Nhân dân Việt Nam duyệt binh trên đảo Trường Sa dưới quốc kỳ.">
           <figcaption>
             <span class="photo-title">Duyệt binh trên đảo Trường Sa · 2009</span>
             <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Qu%C3%A2n_%C4%91%E1%BB%99i_duy%E1%BB%87t_binh_%E1%BB%9F_Tr%C6%B0%E1%BB%9Dng_Sa.JPG" target="_blank" rel="noopener noreferrer">Ảnh: Ha petit · Wikimedia Commons</a>
           </figcaption>
         </figure>
         <figure data-reveal>
-          <img src="dien-tap-cuu-nan.jpg" width="1280" height="853" loading="lazy" decoding="async"
-            alt="Chiến sĩ Quân đội Nhân dân Việt Nam mang cáng tại điểm diễn tập ứng phó sự cố ở Quảng Trị.">
+          <img src="dien-tap-cuu-nan.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Chiến sĩ Quân đội Nhân dân Việt Nam mang cáng tại điểm diễn tập ứng phó sự cố ở Quảng Trị.">
           <figcaption>
             <span class="photo-title">Diễn tập cứu nạn · Quảng Trị, 2026</span>
             <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Pacific_Friendship_2026-_US,_Vietnamese_partners_train_with_drones_to_support_water_rescue_operations_in_Vietnam_(9788232).jpg" target="_blank" rel="noopener noreferrer">Ảnh: Spc. Brooke Saleem · U.S. Army</a>
           </figcaption>
         </figure>
         <figure data-reveal>
-          <img src="dien-tap-cuu-ho.jpg" width="1280" height="853" loading="lazy" decoding="async"
-            alt="Bộ đội Việt Nam và đối tác quan sát hình ảnh từ thiết bị bay trong buổi diễn tập cứu hộ tại Quảng Trị.">
+          <img src="dien-tap-cuu-ho.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Bộ đội Việt Nam và đối tác quan sát hình ảnh từ thiết bị bay trong buổi diễn tập cứu hộ tại Quảng Trị.">
           <figcaption>
             <span class="photo-title">Phối hợp cứu hộ · Quảng Trị, 2026</span>
             <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Pacific_Friendship_2026-_US,_Vietnamese_partners_train_with_drones,_support_water_rescue_operations_in_Vietnam_(9788238).jpg" target="_blank" rel="noopener noreferrer">Ảnh: Spc. Brooke Saleem · U.S. Army</a>
           </figcaption>
         </figure>
         <figure data-reveal>
-          <img src="dien-tap-quan-y.jpg" width="1000" height="667" loading="lazy" decoding="async"
-            alt="Các chiến sĩ Quân đội Nhân dân Việt Nam cùng lực lượng đối tác tham gia chương trình huấn luyện quân y tại Quảng Trị.">
+          <img src="dien-tap-quan-y.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Các chiến sĩ Quân đội Nhân dân Việt Nam cùng lực lượng đối tác tham gia chương trình huấn luyện quân y tại Quảng Trị.">
           <figcaption>
             <span class="photo-title">Huấn luyện quân y · Quảng Trị, 2025</span>
             <a class="photo-credit" href="https://www.dvidshub.net/image/9313853/pacific-friendship-2025-peoples-army-vietnam-us-army-increase-medical-readiness-humanitarian-assistance-disaster-relief-capabilities" target="_blank" rel="noopener noreferrer">Ảnh: Sgt. 1st Class Timothy Hughes · U.S. Army</a>
           </figcaption>
         </figure>
         <figure data-reveal>
-          <img src="dien-tap-quan-y-action.jpg" width="1280" height="854" loading="lazy" decoding="async"
-            alt="Chiến sĩ Việt Nam và lực lượng đối tác thực hành sơ cứu trong buổi huấn luyện y tế tại Quảng Trị.">
+          <img src="dien-tap-quan-y-action.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Chiến sĩ Việt Nam và lực lượng đối tác thực hành sơ cứu trong buổi huấn luyện y tế tại Quảng Trị.">
           <figcaption>
             <span class="photo-title">Thực hành sơ cứu · Quảng Trị, 2025</span>
             <a class="photo-credit" href="https://www.dvidshub.net/image/9313851/pacific-friendship-2025-peoples-army-vietnam-us-army-increase-medical-readiness-humanitarian-assistance-disaster-relief-capabilities" target="_blank" rel="noopener noreferrer">Ảnh: Sgt. 1st Class Timothy Hughes · U.S. Army</a>
           </figcaption>
         </figure>
         <figure data-reveal>
-          <img src="doi-tim-kiem-viet-nam.jpg" width="1000" height="750" loading="lazy" decoding="async"
-            alt="Thành viên đội tìm kiếm Việt Nam khảo sát một điểm hiện trường ở khu vực rừng núi.">
+          <img src="doi-tim-kiem-viet-nam.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Thành viên đội tìm kiếm Việt Nam khảo sát một điểm hiện trường ở khu vực rừng núi.">
           <figcaption>
             <span class="photo-title">Đội tìm kiếm Việt Nam · 2025</span>
             <a class="photo-credit" href="https://www.dvidshub.net/image/9403855/26-1vn-recovery-teams-host-nations" target="_blank" rel="noopener noreferrer">Ảnh: Sr. Col. Nguyễn Văn Hải · DVIDS</a>
@@ -94,7 +156,13 @@
         </figure>
       </div>
     </section>
+
+    <footer class="page-footer" id="page-footer" hidden>
+      <img src="logo.jpg" width="42" height="42" alt="">
+      <p>Trường Trung cấp Miền Tây · Trân trọng tri ân ngày 22/12</p>
+    </footer>
   </main>
+
   <dialog class="art-viewer" aria-labelledby="art-title">
     <div class="viewer-bar">
       <h2 id="art-title" aria-live="polite"></h2>
