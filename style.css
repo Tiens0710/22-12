@@ -38,6 +38,9 @@ body { margin: 0; }
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+.slide img.slide-poster {
+  object-fit: contain;
+}
 .slide p {
   max-width: 48ch;
   margin: 0;

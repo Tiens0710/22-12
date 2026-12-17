@@ -11,8 +11,12 @@ Mở index.html trong trình duyệt hoặc triển khai thư mục lên Vercel.
 - index.html, style.css, interactions.js — nội dung, giao diện và thao tác chuyển slide
 - logo.jpg — biểu trưng Trường Trung cấp Miền Tây
 
-- minh-hoa/ — sáu tranh minh họa tạo bằng ImageGen cho bản trình chiếu hiện tại.
+- minh-hoa/ — tranh minh họa tạo bằng ImageGen và bản tranh cổ động dùng trong bản trình chiếu.
 - vercel.json — cấu hình triển khai
+
+## Nguồn tranh cổ động
+
+- *Mãi xanh Trường Sơn* (2009), Hà Huy Chương và Hải Dương. Bản ảnh do [Environment & Society Portal](https://www.environmentandsociety.org/printpdf/9039#page=4) công bố với dấu [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
 
 ## Nguồn ảnh tư liệu từ phiên bản trước
 
