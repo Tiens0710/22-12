@@ -1,140 +1,51 @@
 :root {
   color-scheme: light;
-  --forest: #2c422f;
-  --cream: #f4f1e7;
-  --ink: #232c23;
-  --muted: #575f50;
-  --serif: Georgia, "Times New Roman", serif;
+  background: #f4f1e7;
+  color: #253929;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font: 1rem/1.6 system-ui, sans-serif;
-}
-button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible {
-  outline: 3px solid #9d6c23;
-  outline-offset: 4px;
-}
+body { margin: 0; }
 .page {
-  width: min(100% - 2.5rem, 71rem);
-  margin-inline: auto;
-  padding: clamp(1rem, 4vw, 3rem) 0 1.5rem;
-}
-.masthead {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: .85rem;
-  padding-bottom: clamp(1rem, 3vw, 2rem);
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
 }
-.masthead img { display: block; border-radius: 50%; }
-.masthead h1 {
-  margin: 0;
-  color: var(--forest);
-  font-size: clamp(1.02rem, 2vw, 1.25rem);
-  line-height: 1.25;
+.greetings {
+  width: min(100%, 48rem);
+  -webkit-tap-highlight-color: transparent;
 }
-.masthead p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .83rem;
-  font-variant-numeric: tabular-nums;
+.greetings.is-interactive { cursor: pointer; }
+.greetings:focus-visible {
+  outline: 2px solid #4a694b;
+  outline-offset: .4rem;
 }
 .slide {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  background: #fffaf0;
+  justify-items: center;
+  text-align: center;
 }
-.slide:not([hidden]) + .slide { margin-top: 1.25rem; }
-.slide-photo {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  background: var(--forest);
-  color: #fffaf0;
-}
-.slide-photo img {
+.slide + .slide { margin-top: 2.5rem; }
+.is-interactive .slide { margin-top: 0; }
+.slide img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.slide-photo figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .15rem .8rem;
-  padding: .6rem .8rem;
-  font-size: .75rem;
-  line-height: 1.4;
-}
-.photo-credit {
-  color: #f4e4b5;
-  text-underline-offset: .18em;
-}
-.slide-copy {
-  align-self: center;
-  padding: clamp(1.25rem, 4vw, 3.25rem);
-}
-.slide-copy h2 {
-  margin: 0 0 .6rem;
-  color: var(--forest);
-  font: 400 clamp(2rem, 4.25vw, 3.65rem)/1.07 var(--serif);
-  text-wrap: balance;
-}
-.slide-copy p {
-  max-width: 43ch;
+.slide p {
+  max-width: 48ch;
   margin: 0;
-  font-size: clamp(1rem, 1.6vw, 1.125rem);
-}
-.slide-controls {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: clamp(.4rem, 2vw, 1rem);
-  margin-top: 1rem;
-}
-.slide-controls button {
-  min-height: 46px;
-  padding: .55rem clamp(.55rem, 2vw, 1.15rem);
-  border: 0;
-  border-radius: .2rem;
-  background: #e6e7dc;
-  color: var(--forest);
-  font: 650 .91rem/1.2 system-ui, sans-serif;
-  cursor: pointer;
-}
-.slide-controls [data-prev] { justify-self: start; }
-.slide-controls [aria-disabled="true"] { color: #596252; cursor: default; }
-.slide-controls [data-next] {
-  justify-self: end;
-  background: var(--forest);
-  color: #fffaf0;
-}
-.slide-controls [data-next]:hover { background: #3e593f; }
-.slide-count {
-  color: var(--muted);
-  font-size: .87rem;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 680px) {
-  .page { width: calc(100% - 1.5rem); }
-  .masthead { grid-template-columns: auto 1fr; gap: .1rem .65rem; }
-  .masthead img { grid-row: span 2; width: 39px; height: 39px; }
-  .slide { grid-template-columns: minmax(0, 1fr); }
-  .slide-photo img { aspect-ratio: 16 / 10; }
-  .slide-copy { padding: 1.05rem; }
-  .slide-copy h2 { font-size: clamp(1.75rem, 6.6vw, 2.5rem); }
+  padding: clamp(1rem, 3vw, 1.65rem) .25rem 0;
+  font: 400 clamp(1.08rem, 2.35vw, 1.55rem)/1.55 Georgia, "Times New Roman", serif;
+  text-wrap: pretty;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .slide.is-entering { animation: slide-in 240ms ease-out both; }
-  @keyframes slide-in {
-    from { opacity: 0; transform: translateY(.3rem); }
-    to { opacity: 1; transform: translateY(0); }
+  .is-entering { animation: appear 240ms ease-out both; }
+  @keyframes appear {
+    from { opacity: .3; }
+    to { opacity: 1; }
   }
 }

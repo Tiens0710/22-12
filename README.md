@@ -1,6 +1,6 @@
 # 22-12
 
-Trang chúc mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam của Trường Trung cấp Miền Tây. Trang mở thẳng vào bộ sáu slide. Mỗi slide có một ảnh tư liệu, nguồn ảnh và một lời chúc.
+Trang chúc mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam của Trường Trung cấp Miền Tây. Trang mở thẳng vào bộ sáu slide. Mỗi slide có một ảnh tư liệu và một lời chúc. Chạm vào ảnh hoặc lời chúc để chuyển tiếp.
 
 ## Chạy và triển khai
 
@@ -10,5 +10,14 @@ Mở index.html trong trình duyệt hoặc triển khai thư mục lên Vercel.
 
 - index.html, style.css, interactions.js — nội dung, giao diện và thao tác chuyển slide
 - logo.jpg — biểu trưng Trường Trung cấp Miền Tây
-- Sáu ảnh tư liệu trong bộ sưu tập có nguồn và ghi công ngay tại chú thích ảnh
+
 - vercel.json — cấu hình triển khai
+
+## Nguồn ảnh
+
+- Duyệt binh trên đảo Trường Sa · 2009 — [Ha petit · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qu%C3%A2n_%C4%91%E1%BB%99i_duy%E1%BB%87t_binh_%E1%BB%9F_Tr%C6%B0%E1%BB%9Dng_Sa.JPG)
+- Diễn tập cứu nạn · Quảng Trị, 2026 — [Spc. Brooke Saleem · U.S. Army](https://commons.wikimedia.org/wiki/File:Pacific_Friendship_2026-_US,_Vietnamese_partners_train_with_drones_to_support_water_rescue_operations_in_Vietnam_(9788232).jpg)
+- Phối hợp cứu hộ · Quảng Trị, 2026 — [Spc. Brooke Saleem · U.S. Army](https://commons.wikimedia.org/wiki/File:Pacific_Friendship_2026-_US,_Vietnamese_partners_train_with_drones,_support_water_rescue_operations_in_Vietnam_(9788238).jpg)
+- Huấn luyện quân y · Quảng Trị, 2025 — [Sgt. 1st Class Timothy Hughes · U.S. Army](https://www.dvidshub.net/image/9313853/pacific-friendship-2025-peoples-army-vietnam-us-army-increase-medical-readiness-humanitarian-assistance-disaster-relief-capabilities)
+- Thực hành sơ cứu · Quảng Trị, 2025 — [Sgt. 1st Class Timothy Hughes · U.S. Army](https://www.dvidshub.net/image/9313851/pacific-friendship-2025-peoples-army-vietnam-us-army-increase-medical-readiness-humanitarian-assistance-disaster-relief-capabilities)
+- Đội tìm kiếm Việt Nam · 2025 — [Sr. Col. Nguyễn Văn Hải · DVIDS](https://www.dvidshub.net/image/9403855/26-1vn-recovery-teams-host-nations)
