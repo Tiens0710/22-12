@@ -8,10 +8,34 @@
 [hidden] { display: none !important; }
 body { margin: 0; }
 .page {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-height: 100svh;
   place-items: center;
   padding: clamp(1rem, 4vw, 3rem);
+}
+.page::before,
+.page::after {
+  position: absolute;
+  z-index: -1;
+  width: min(66%, 33rem);
+  height: min(33svh, 19rem);
+  background: repeating-radial-gradient(
+    ellipse at 8% 0%,
+    transparent 0 13px,
+    #536749 13px 14px,
+    transparent 14px 19px
+  );
+  mask-image: radial-gradient(ellipse at 8% 0%, #000 12%, #0009 48%, transparent 74%);
+  opacity: .23;
+  pointer-events: none;
+  content: "";
+}
+.page::before { inset: 0 auto auto 0; }
+.page::after {
+  inset: auto 0 0 auto;
+  transform: rotate(180deg);
 }
 .page-content {
   display: grid;
@@ -109,6 +133,11 @@ body { margin: 0; }
   .page-content {
     width: min(100%, 29rem);
     gap: 1.25rem;
+  }
+  .page::before,
+  .page::after {
+    width: 75%;
+    height: min(26svh, 12rem);
   }
   .slide-media {
     border-radius: .65rem;
