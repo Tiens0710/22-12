@@ -1,6 +1,6 @@
 # 22-12
 
-Trang chúc mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam của Trường Trung cấp Miền Tây. Trang mở thẳng vào bộ sáu slide. Mỗi slide có một ảnh tư liệu và một lời chúc. Chạm vào ảnh hoặc lời chúc để chuyển tiếp.
+Trang chúc mừng kỷ niệm 82 năm Ngày thành lập Quân đội Nhân dân Việt Nam của Trường Trung cấp Miền Tây. Trang mở thẳng vào bộ sáu slide. Mỗi slide có một tranh minh họa và một lời chúc. Chạm vào ảnh hoặc lời chúc để chuyển tiếp.
 
 ## Chạy và triển khai
 
@@ -11,9 +11,10 @@ Mở index.html trong trình duyệt hoặc triển khai thư mục lên Vercel.
 - index.html, style.css, interactions.js — nội dung, giao diện và thao tác chuyển slide
 - logo.jpg — biểu trưng Trường Trung cấp Miền Tây
 
+- minh-hoa/ — sáu tranh minh họa tạo bằng ImageGen cho bản trình chiếu hiện tại.
 - vercel.json — cấu hình triển khai
 
-## Nguồn ảnh
+## Nguồn ảnh tư liệu từ phiên bản trước
 
 - Duyệt binh trên đảo Trường Sa · 2009 — [Ha petit · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qu%C3%A2n_%C4%91%E1%BB%99i_duy%E1%BB%87t_binh_%E1%BB%9F_Tr%C6%B0%E1%BB%9Dng_Sa.JPG)
 - Diễn tập cứu nạn · Quảng Trị, 2026 — [Spc. Brooke Saleem · U.S. Army](https://commons.wikimedia.org/wiki/File:Pacific_Friendship_2026-_US,_Vietnamese_partners_train_with_drones_to_support_water_rescue_operations_in_Vietnam_(9788232).jpg)
