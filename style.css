@@ -79,7 +79,7 @@ body { margin: 0; }
     .slide.is-entering p {
       animation: wish-uncover 620ms 130ms cubic-bezier(.28, .64, .32, 1) both;
     }
-    .slide.has-water p { animation-delay: 380ms; }
+    .slide.has-water p { animation-delay: 300ms; }
     @keyframes wish-uncover {
       from { clip-path: inset(0 0 100% 0); }
       to { clip-path: inset(0); }

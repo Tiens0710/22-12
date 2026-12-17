@@ -9,10 +9,15 @@ function prepareNextPhoto() {
   slides[next].querySelector('img').loading = 'eager';
 }
 
-function makePhotoLayer(image, width, height) {
+function makeLayer(width, height) {
   const layer = document.createElement('canvas');
   layer.width = width;
   layer.height = height;
+  return layer;
+}
+
+function makePhotoLayer(image, width, height) {
+  const layer = makeLayer(width, height);
   const context = layer.getContext('2d');
   if (!context) return null;
 
@@ -36,13 +41,15 @@ function playWave(outgoing, incoming) {
   const width = Math.min(960, Math.round(media.clientWidth * (window.devicePixelRatio || 1)));
   const height = Math.round(width * 2 / 3);
   if (!width || !height) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
+  const canvas = makeLayer(width, height);
   const context = canvas.getContext('2d');
   const before = makePhotoLayer(from, width, height);
   const after = makePhotoLayer(to, width, height);
-  if (!context || !before || !after) return;
+  const mask = makeLayer(width, height);
+  const maskContext = mask.getContext('2d');
+  const blend = makeLayer(width, height);
+  const blendContext = blend.getContext('2d');
+  if (!context || !before || !after || !maskContext || !blendContext) return;
 
   canvas.className = 'wave-canvas';
   canvas.setAttribute('aria-hidden', 'true');
@@ -50,7 +57,8 @@ function playWave(outgoing, incoming) {
   media.append(canvas);
 
   const start = performance.now();
-  const bandSize = Math.max(2, Math.round(height / 62));
+  const bandSize = Math.max(2, Math.round(height / 48));
+  const feather = width * .16;
   let frame;
 
   function cleanup() {
@@ -60,31 +68,36 @@ function playWave(outgoing, incoming) {
   stopWave = cleanup;
 
   function draw(now) {
-    const progress = Math.max(0, (now - start) / 760);
+    const progress = Math.max(0, (now - start) / 700);
     if (progress >= 1) {
       cleanup();
       return;
     }
 
     const eased = progress * progress * (3 - 2 * progress);
-    const front = width * (1.17 - eased * 1.34);
+    const front = width + feather - eased * (width + feather * 2);
     const strength = Math.sin(Math.PI * progress);
 
+    maskContext.clearRect(0, 0, width, height);
     for (let y = 0; y < height; y += bandSize) {
-      const bandHeight = Math.min(bandSize, height - y);
-      const phase = y / height * Math.PI * 4.3 - progress * 8;
-      const edge = Math.round(front + Math.sin(phase) * width * .06 * strength);
-      const shift = Math.round(Math.sin(phase + .9) * width * .035 * strength);
-      const split = Math.max(0, Math.min(width, edge));
-
-      context.drawImage(before, 0, y, width, bandHeight, Math.min(shift, 0), y, width + Math.abs(shift), bandHeight);
-
-      if (split < width) {
-        const region = width - split;
-        const sourceX = Math.max(0, Math.min(width - region, split - shift));
-        context.drawImage(after, sourceX, y, region, bandHeight, split, y, region, bandHeight);
-      }
+      const phase = y / height * Math.PI * 2 - progress * 4;
+      const edge = front + Math.sin(phase) * width * .035 * strength;
+      const gradient = maskContext.createLinearGradient(edge - feather, 0, edge + feather, 0);
+      gradient.addColorStop(0, 'transparent');
+      gradient.addColorStop(.5, 'rgb(0 0 0 / .5)');
+      gradient.addColorStop(1, 'black');
+      maskContext.fillStyle = gradient;
+      maskContext.fillRect(0, y, width, Math.min(bandSize, height - y));
     }
+
+    blendContext.globalCompositeOperation = 'source-over';
+    blendContext.clearRect(0, 0, width, height);
+    blendContext.drawImage(after, 0, 0);
+    blendContext.globalCompositeOperation = 'destination-in';
+    blendContext.drawImage(mask, 0, 0);
+
+    context.drawImage(before, 0, 0);
+    context.drawImage(blend, 0, 0);
     frame = requestAnimationFrame(draw);
   }
 
