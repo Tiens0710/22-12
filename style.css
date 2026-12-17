@@ -36,13 +36,6 @@ body { margin: 0; }
   width: 100%;
   overflow: hidden;
 }
-.wave-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
 .slide img {
   display: block;
   width: 100%;
@@ -60,8 +53,16 @@ body { margin: 0; }
   font: 400 clamp(1.0625rem, 2.2vw, 1.375rem)/1.65 "Segoe UI", Arial, system-ui, sans-serif;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .slide.is-entering:not(.has-water) img {
+  .slide.is-entering img {
     animation: photo-reveal 560ms cubic-bezier(.2, .7, .24, 1) both;
+  }
+  .slide.is-pulsing img {
+    animation: photo-pulse 820ms ease-in-out both;
+  }
+  @keyframes photo-pulse {
+    0%, 48%, 100% { filter: brightness(1); }
+    22% { filter: brightness(.88); }
+    72% { filter: brightness(.92); }
   }
   @keyframes photo-reveal {
     from {
@@ -79,7 +80,7 @@ body { margin: 0; }
     .slide.is-entering p {
       animation: wish-uncover 620ms 130ms cubic-bezier(.28, .64, .32, 1) both;
     }
-    .slide.has-water p { animation-delay: 300ms; }
+    .slide.is-pulsing p { animation-delay: 820ms; }
     @keyframes wish-uncover {
       from { clip-path: inset(0 0 100% 0); }
       to { clip-path: inset(0); }
