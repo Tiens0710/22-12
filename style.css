@@ -54,10 +54,8 @@ button:focus-visible, a:focus-visible {
   display: grid;
   min-height: 100svh;
   place-items: center;
-  overflow: hidden;
-  padding: 5.5rem 1.25rem 2.25rem;
-  background: var(--cream);
-  text-align: center;
+  padding: 6rem clamp(1.25rem, 5vw, 5rem) 3rem;
+  background: #f7f4eb;
 }
 .cover-brand, .envelope-brand {
   position: absolute;
@@ -75,72 +73,76 @@ button:focus-visible, a:focus-visible {
 }
 .cover-content {
   display: grid;
-  justify-items: center;
-  width: min(100%, 38rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(100%, 76rem);
 }
 .cover-content h1 {
   margin: 0;
   color: var(--forest-deep);
-  font: 400 clamp(2.25rem, 5.5vw, 4.35rem)/1.02 var(--serif);
-  letter-spacing: -.045em;
+  font: 400 clamp(2.4rem, 4.9vw, 4.75rem)/1.05 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
 .cover-subtitle {
-  max-width: 30rem;
-  margin: .7rem 0 .1rem;
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  max-width: 31ch;
+  margin: .9rem 0 .35rem;
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.5;
 }
 .cover-date {
-  margin: 0 0 1.3rem;
+  margin: 0;
   color: var(--muted);
-  font: 700 .9rem/1.4 system-ui, sans-serif;
-  letter-spacing: .08em;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
 }
-.gift-cover {
-  position: relative;
-  display: block;
-  width: min(29rem, 100%);
-  aspect-ratio: 1.24;
-  overflow: hidden;
-  padding: .45rem;
-  border: 1px solid #b99a5b;
-  background: var(--paper);
-  box-shadow: 0 1.2rem 2.8rem rgb(36 48 37 / .16);
+.cover-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 48px;
+  margin-top: 1.65rem;
+  padding: .6rem 1.15rem;
+  border: 0;
+  border-radius: .2rem;
+  background: #3c5038;
+  color: var(--paper);
+  font-weight: 700;
   cursor: pointer;
-  isolation: isolate;
-  transition: transform 420ms cubic-bezier(.2, .75, .25, 1), box-shadow 420ms ease;
+  transition: background-color 180ms ease;
 }
-.gift-cover > img {
-  position: absolute;
-  inset: .45rem;
-  width: calc(100% - .9rem);
-  height: calc(100% - .9rem);
-  object-fit: cover;
-  object-position: center 48%;
-  transition: transform 900ms cubic-bezier(.2, .75, .25, 1);
-}
-.gift-cover__shade {
-  position: absolute;
-  inset: .45rem;
-  background: linear-gradient(0deg, rgb(17 34 25 / .7), transparent 65%);
-}
-.gift-cover__frame {
-  position: absolute;
-  inset: 1rem;
-  border: 1px solid rgb(234 211 154 / .88);
-  pointer-events: none;
-}
-.gift-cover__content {
-  position: absolute;
-  inset: auto 1.6rem 1.45rem;
-  display: grid;
-  justify-items: center;
+.cover-action:hover { background: #293b27; }
+.cover-photo {
+  margin: 0;
+  background: #3c5038;
   color: var(--paper);
 }
-.gift-cover:hover, .gift-cover:focus-visible {
-  transform: translateY(-.3rem);
-  box-shadow: 0 1.5rem 3.2rem rgb(36 48 37 / .2);
+.cover-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 55%;
 }
-.gift-cover:hover > img { transform: scale(1.045); }
+.cover-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .7rem;
+  padding: .65rem .85rem;
+  font-size: .8rem;
+}
+.cover-photo a { text-underline-offset: .2em; }
+
+@media (max-width: 740px) {
+  .cover-stage { padding-block: 5.25rem 1.5rem; }
+  .cover-content { grid-template-columns: 1fr; gap: 1.4rem; max-width: 32rem; }
+  .cover-content h1 { font-size: clamp(2.1rem, 7.8vw, 3.25rem); }
+  .cover-action { margin-top: 1.05rem; }
+  .cover-photo img { aspect-ratio: 16 / 10; }
+}
 /* A brief ceremonial transition before the envelope */
 .transition-stage {
   position: fixed;
@@ -515,10 +517,6 @@ button:focus-visible, a:focus-visible {
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .cover-stage { padding-top: 5rem; }
-  .cover-content h1 { max-width: 20rem; }
-  .gift-cover { width: min(26rem, 100%); aspect-ratio: 1.2; }
-  .gift-cover__content { inset-inline: 1.25rem; bottom: 1.2rem; }
   .letter-header { padding-right: 0; flex-wrap: wrap; }
   .letter-header img { width: 2.8rem; }
   .letter-close { position: static; display: block; margin: -.35rem 0 .6rem auto; }
@@ -545,15 +543,6 @@ button:focus-visible, a:focus-visible {
   .envelope-button { animation: none; }
 }
 
-.gift-cover__action {
-  padding: .46rem .9rem;
-  border-radius: .2rem;
-  background: var(--paper);
-  color: var(--forest-deep);
-  font-size: .95rem;
-  font-weight: 700;
-}
-.gift-cover__action span { margin-inline-start: .35rem; }
 .viewer-credit {
   display: block;
   margin-block: .45rem .85rem;
