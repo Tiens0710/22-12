@@ -95,10 +95,36 @@ body { margin: 0; }
 }
 @media (max-width: 600px) {
   .page {
-    padding-top: max(1rem, env(safe-area-inset-top));
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    align-items: start;
+    padding:
+      max(clamp(1.75rem, 10svh, 5.5rem), env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(1.5rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
   }
-  .slide p { padding-inline: .5rem; }
+  .page-content {
+    width: min(100%, 29rem);
+    gap: 1.15rem;
+  }
+  .slide-media {
+    border-radius: .65rem;
+  }
+  .slide p {
+    width: 100%;
+    max-width: none;
+    padding: 1.05rem .25rem 0;
+    text-align: start;
+    font-size: clamp(1.0625rem, 4.4vw, 1.2rem);
+    line-height: 1.65;
+  }
+  .school-facebook {
+    justify-self: end;
+    margin-inline-end: .25rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) {
+  .page { padding-block: max(.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-bottom)); }
+  .page-content { width: min(100%, 25rem); gap: .9rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .school-facebook::after {
