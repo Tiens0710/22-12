@@ -11,7 +11,7 @@ Mở index.html trong trình duyệt hoặc triển khai thư mục lên Vercel.
 - index.html, style.css, interactions.js — nội dung, giao diện và thao tác chuyển slide
 - logo.jpg — biểu trưng Trường Trung cấp Miền Tây
 
-- minh-hoa/ — tranh minh họa tạo bằng ImageGen và bản tranh cổ động dùng trong bản trình chiếu.
+- minh-hoa/ — tranh minh họa, tranh cổ động và bản WebP nhẹ hơn cho màn hình điện thoại trong minh-hoa/mobile/.
 - vercel.json — cấu hình triển khai
 
 ## Nguồn tranh cổ động
